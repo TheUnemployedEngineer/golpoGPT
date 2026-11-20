@@ -1,0 +1,14 @@
+# Virtual environment
+.env/
+
+# Large data (1.9 GB dataset, splits, encoded tensors)
+data/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.pt
+*.pth
