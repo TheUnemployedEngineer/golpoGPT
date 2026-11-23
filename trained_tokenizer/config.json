@@ -1,7 +1,0 @@
-{
-    "vocab_size": 1025,
-    "base_vocab_size": 256,
-    "eos_token": "<|endoftext|>",
-    "eos_token_id": 1024,
-    "tokenizer_type": "byte_level_bpe"
-}
