@@ -44,6 +44,10 @@ Loads the trained model, takes a prompt, and writes a story.
 ---
 
 
+## Architecture
+![archi](docs/archi.png)
+
+
 
 ## Dataset
 
