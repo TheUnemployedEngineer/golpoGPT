@@ -1,0 +1,17 @@
+{
+  "model_config": {
+    "vocab_size": 8192,
+    "embedding_dim": 256,
+    "num_heads": 8,
+    "Nx": 6,
+    "ff_dim": 1024,
+    "max_len": 256,
+    "dropout": 0.1
+  },
+  "end_of_text_id": 8191,
+  "parameters": 6835712,
+  "best_val_loss": 2.038508653640747,
+  "best_step": 16000,
+  "trained_steps": 18500,
+  "stop_reason": "early stopping (no improvement for 5 evaluations)"
+}
