@@ -12,4 +12,4 @@ __pycache__/
 # Model checkpoints
 *.pt
 *.pth
-.gitignore
+*.gitignore
