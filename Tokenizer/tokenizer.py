@@ -5,12 +5,9 @@ import json
 NUM_BYTE_TOKENS = 256          # token ids 0..255 are the raw bytes
 END_OF_TEXT_TOKEN = b"<|endoftext|>"
 
-# FIX: Python's \w does NOT match Bangla vowel signs / hasanta (they are Mc/Mn marks),
-# so words were being split at every matra. Treat the whole Bengali block (+ ZWNJ/ZWJ)
-# as word characters.
+
 WORD_CHARS = r"\w\u0980-\u09FF\u200c\u200d"
-# FIX: `\s+(?!\S)` keeps the last space of a whitespace run attached to the next word
-# (" the" instead of orphaning it), the same way GPT-2 does.
+
 WORD_PATTERN = re.compile(rf" ?[{WORD_CHARS}]+| ?[^{WORD_CHARS}\s]+|\s+(?!\S)|\s+")
 
 
@@ -60,7 +57,7 @@ class BPETokenizer:
 
     # counting every neighbouring pair
     @staticmethod
-    def count_pairs(unique_words):          # FIX: used self.unique_words and ignored its argument
+    def count_pairs(unique_words):          #
         pair_counts = {}
         for word_tokens, freq in unique_words.items():
             for pos in range(len(word_tokens) - 1):
@@ -124,11 +121,11 @@ class BPETokenizer:
             yield "".join(current_lines)
 
     def train_bpe(self, text, vocab_size, txt_chunk_size, verbose=False):
-        self.reset()    # FIX: retraining on the same object used to mix old and new state
+        self.reset()    
         special = END_OF_TEXT_TOKEN.decode("utf-8")
 
         for chunk_number, text_chunk in enumerate(self.read_text_in_chunks(text, txt_chunk_size), 1):
-            # FIX: split on the special token instead of deleting it, otherwise the last word
+            
             # of one document gets glued to the first word of the next ("endStart").
             for piece in text_chunk.split(special):
                 self.build_unique_words(piece)
